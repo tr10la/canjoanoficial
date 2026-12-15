@@ -1,0 +1,100 @@
+{
+  "index": {
+    "ES": [
+      "Can Joan Empordà — Casa de pueblo en Ordis, Alt Empordà",
+      "Casa de pueblo del siglo XVII rehabilitada en Ordis. 4 habitaciones, hasta 11 personas, terraza y jardín. Reserva directa sin comisiones."
+    ],
+    "EN": [
+      "Can Joan Empordà — Village House in Ordis, Alt Empordà",
+      "A restored 17th-century village house in Ordis. 4 bedrooms, sleeps up to 11, terrace and garden. Book direct, no commission."
+    ],
+    "FR": [
+      "Can Joan Empordà — Maison de village à Ordis, Alt Empordà",
+      "Maison de village du XVIIe siècle rénovée à Ordis. 4 chambres, jusqu'à 11 personnes, terrasse et jardin. Réservation directe sans commission."
+    ]
+  },
+  "la-casa": {
+    "ES": [
+      "La Casa — Can Joan Empordà, Ordis",
+      "240 m² distribuidos en 3 plantas. Piedra original, vigas de madera, 4 habitaciones, 2 baños, terraza y sala de juegos. Casa rehabilitada en 2021."
+    ],
+    "EN": [
+      "The House — Can Joan Empordà, Ordis",
+      "240 m² across three floors. Original stone, timber beams, 4 bedrooms, 2 bathrooms, terrace and games room. Restored in 2021."
+    ],
+    "FR": [
+      "La Maison — Can Joan Empordà, Ordis",
+      "240 m² répartis sur trois étages. Pierre d'origine, poutres en bois, 4 chambres, 2 salles de bains, terrasse et salle de jeux. Rénovée en 2021."
+    ]
+  },
+  "lentorn": {
+    "ES": [
+      "El Entorno — Can Joan Empordà · Cadaqués, Dalí, Costa Brava",
+      "Desde Ordis: Cadaqués a 35 km, Figueres a 12 km, Besalú a 22 km. Triángulo Dalí, Costa Brava y pueblos medievales al lado."
+    ],
+    "EN": [
+      "The Area — Can Joan Empordà · Cadaqués, Dalí, Costa Brava",
+      "From Ordis: Cadaqués 35 km, Figueres 12 km, Besalú 22 km. The Dalí triangle, the Costa Brava and medieval villages close by."
+    ],
+    "FR": [
+      "Les Environs — Can Joan Empordà · Cadaqués, Dalí, Costa Brava",
+      "Depuis Ordis : Cadaqués à 35 km, Figueres à 12 km, Besalú à 22 km. Le triangle Dalí, la Costa Brava et des villages médiévaux tout près."
+    ]
+  },
+  "ubicacio": {
+    "ES": [
+      "Cómo Llegar — Can Joan Empordà, Carrer de la Mar 5, Ordis",
+      "Can Joan Empordà está en el Carrer de la Mar 5, Ordis (Girona). A 12 km de Figueres y 35 km de Cadaqués. Aparcamiento gratuito."
+    ],
+    "EN": [
+      "Getting Here — Can Joan Empordà, Carrer de la Mar 5, Ordis",
+      "Can Joan Empordà is at Carrer de la Mar 5, Ordis (Girona). 12 km from Figueres and 35 km from Cadaqués. Free parking."
+    ],
+    "FR": [
+      "Comment Venir — Can Joan Empordà, Carrer de la Mar 5, Ordis",
+      "Can Joan Empordà se trouve au Carrer de la Mar 5, Ordis (Gérone). À 12 km de Figueres et 35 km de Cadaqués. Stationnement gratuit."
+    ]
+  },
+  "reserva": {
+    "ES": [
+      "Reservas y Tarifas — Can Joan Empordà",
+      "Reserva directa sin comisiones. Consulta disponibilidad y tarifas por temporada. Can Joan Empordà, Ordis."
+    ],
+    "EN": [
+      "Booking and Rates — Can Joan Empordà",
+      "Book direct, no commission. Check availability and seasonal rates. Can Joan Empordà, Ordis."
+    ],
+    "FR": [
+      "Réservations et Tarifs — Can Joan Empordà",
+      "Réservation directe sans commission. Consultez les disponibilités et les tarifs par saison. Can Joan Empordà, Ordis."
+    ]
+  },
+  "contacte": {
+    "ES": [
+      "Contacto — Can Joan Empordà",
+      "Escríbenos por correo o WhatsApp. Respondemos el mismo día. info@canjoanemporda.com · +34 633 978 676"
+    ],
+    "EN": [
+      "Contact — Can Joan Empordà",
+      "Write to us by email or WhatsApp. We reply the same day. info@canjoanemporda.com · +34 633 978 676"
+    ],
+    "FR": [
+      "Contact — Can Joan Empordà",
+      "Écrivez-nous par e-mail ou WhatsApp. Nous répondons le jour même. info@canjoanemporda.com · +34 633 978 676"
+    ]
+  },
+  "guide": {
+    "ES": [
+      "Qué hacer en el Alt Empordà — guía desde Ordis · Can Joan Empordà",
+      "Playas, pueblos medievales, el triángulo Dalí, volcanes y dónde comer. Las salidas que hacemos nosotros, todas a menos de una hora de Ordis."
+    ],
+    "EN": [
+      "What to do in the Alt Empordà — a guide from Ordis · Can Joan Empordà",
+      "Beaches, medieval villages, the Dalí triangle, volcanoes and where to eat. The outings we make ourselves, all under an hour from Ordis."
+    ],
+    "FR": [
+      "Que faire dans l’Alt Empordà — guide depuis Ordis · Can Joan Empordà",
+      "Plages, villages médiévaux, le triangle Dalí, des volcans et où manger. Les sorties que nous faisons nous-mêmes, à moins d’une heure d’Ordis."
+    ]
+  }
+}

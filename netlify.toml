@@ -1,0 +1,53 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# El fitxer de verificació de Search Console s'ha de servir tal com és.
+# Ha d'anar abans de la regla /*.html, que si no el redirigiria i Google
+# no el reconeixeria.
+[[redirects]]
+  from = "/google02ac0af26eb0efb3.html"
+  to = "/google02ac0af26eb0efb3.html"
+  status = 200
+
+[[redirects]]
+  from = "/index"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/*.html"
+  to = "/:splat"
+  status = 301
+
+# Nota, perquè ningú no ho torni a intentar: fer que www + /es vagi en un
+# sol salt a /es/ no es pot des d'aquí. Netlify aplica la redirecció cap al
+# domini principal abans de llegir aquest fitxer, i també abans de les edge
+# functions. S'han provat les dues coses i cap no s'arriba a executar.
+
+# Abans l'idioma anava per paràmetre i el triava el JavaScript. Ara cada
+# idioma té la seva carpeta amb el text ja escrit. Aquestes tres regles
+# recullen les adreces velles, que van arribar a sortir al sitemap.
+[[redirects]]
+  from = "/*"
+  query = {lang = "ES"}
+  to = "/es/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/*"
+  query = {lang = "EN"}
+  to = "/en/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/*"
+  query = {lang = "FR"}
+  to = "/fr/:splat"
+  status = 301
+  force = true
+
+# La funció de disponibilitat es publica a /api/disponibilitat
+# (la ruta la declara la mateixa funció amb export const config)

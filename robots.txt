@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# La guia és per als hostes, no per a Google
+Disallow: /guia/
+Sitemap: https://canjoanemporda.com/sitemap.xml

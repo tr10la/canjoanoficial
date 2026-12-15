@@ -1,0 +1,24 @@
+# ---- Res d'això no ha de ser públic ----
+
+# La guia d'hostes. Porta la contrasenya del wifi, les normes de la casa i
+# els telèfons d'urgència. Al web va amb noindex i amb Disallow al robots,
+# i aquí es queda fora per la mateixa raó. Segueix al disc i segueix
+# publicant-se amb el desplegament: l'únic que passa és que no entra al
+# repositori.
+guia/
+
+# Captures soltes, sense cap valor.
+uploads/
+
+# ---- Generat, no escrit a mà ----
+# Ho torna a fer «python3 generar-idiomes.py» a partir del català.
+/es/
+/en/
+/fr/
+sitemap.xml
+
+# ---- Soroll ----
+.DS_Store
+.netlify/
+node_modules/
+*.log

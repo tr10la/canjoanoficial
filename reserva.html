@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="ca" data-prerendered>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reserves i Tarifes — Can Joan Empordà</title>
+<meta name="description" content="Reserva directa sense comissions. Consulta disponibilitat i tarifes per temporada. Can Joan Empordà, Ordis." />
+<link rel="canonical" href="https://canjoanemporda.com/reserva" />
+<link rel="alternate" hreflang="ca" href="https://canjoanemporda.com/reserva" />
+<link rel="alternate" hreflang="es" href="https://canjoanemporda.com/es/reserva" />
+<link rel="alternate" hreflang="en" href="https://canjoanemporda.com/en/reserva" />
+<link rel="alternate" hreflang="fr" href="https://canjoanemporda.com/fr/reserva" />
+<link rel="alternate" hreflang="x-default" href="https://canjoanemporda.com/reserva" />
+<meta property="og:title" content="Reserves i Tarifes — Can Joan Empordà" />
+<meta property="og:description" content="Reserva directa sense comissions. Consulta disponibilitat i tarifes per temporada. Can Joan Empordà, Ordis." />
+<meta property="og:url" content="https://canjoanemporda.com/reserva" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://canjoanemporda.com/img/main.jpg" />
+<meta property="og:locale" content="ca_ES" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="en_GB" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#f6ecdc" />
+<style>
+  .res-grid {
+    padding: 32px var(--gutter) 96px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  @media (min-width: 980px) {
+    .res-grid { grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+  }
+
+  .res-grid h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 0 0 22px;
+    max-width: 16ch;
+  }
+  .res-grid p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+
+  /* Seasons table */
+  .seasons {
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .seasons .season {
+    display: grid;
+    grid-template-columns: 14px 1fr auto;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .seasons .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--tan);
+    margin-top: 8px;
+  }
+  .seasons .dot.high { background: var(--clay); }
+  .seasons .dot.mid  { background: var(--tan-deep); }
+  .seasons .dot.low  { background: var(--olive); }
+  .seasons .dot.top  { background: var(--ink); }
+  /* Dates especials: punt buit, per distingir-les dels trams per mes */
+  .seasons .dot.special {
+    background: transparent;
+    border: 1.5px solid var(--clay);
+  }
+  .seasons-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 400;
+    margin: 36px 0 0;
+  }
+  .seasons .what {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .seasons .what em {
+    display: block;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+  .seasons .price {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .seasons .price span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-left: 4px;
+  }
+
+  .conditions {
+    margin-top: 40px;
+    display: grid;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .conditions b { color: var(--ink); font-weight: 500; }
+
+  .res-aside {
+    padding: 24px;
+    background: var(--cream-soft);
+    border: 1px solid var(--line-soft);
+    margin-top: 40px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .res-aside .who {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .res-aside .av {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--cream-deep);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink-muted);
+  }
+  .res-aside .who b { font-weight: 500; color: var(--ink); display: block; }
+  .res-aside .who span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .prop-contact {
+    display: grid;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .prop-contact a {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .prop-contact a:hover { color: var(--clay); }
+
+  /* Calendar */
+  .cal {
+    margin-top: 24px;
+    border-top: 1px dashed var(--line);
+    padding-top: 22px;
+  }
+  .cal h4 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cal h4 .nav-btns { display: flex; gap: 4px; }
+  .cal h4 button {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    width: 26px; height: 26px;
+    padding: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1;
+  }
+  .cal h4 button:hover { background: var(--ink); color: var(--cream-soft); border-color: var(--ink); }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-grid .day-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-align: center;
+    padding: 6px 0;
+  }
+  .cal-grid .day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--cream-soft);
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s;
+    position: relative;
+  }
+  .cal-grid .day.empty { background: transparent; cursor: default; }
+  .cal-grid .day.taken {
+    color: var(--ink-muted);
+    text-decoration: line-through;
+    cursor: not-allowed;
+    background: var(--cream-deep);
+  }
+  .cal-grid .day.past {
+    color: rgba(0,0,0,0.18);
+    cursor: not-allowed;
+  }
+  .cal-grid .day:not(.empty):not(.taken):not(.past):hover {
+    background: var(--cream-deep);
+  }
+  .cal-grid .day.selected {
+    background: var(--ink);
+    color: var(--cream-soft);
+  }
+  .cal-grid .day.between {
+    background: var(--cream-deep);
+  }
+  .cal-legend {
+    margin-top: 14px;
+    display: flex;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .cal-legend .swatch {
+    display: inline-block;
+    width: 10px; height: 10px;
+    margin-right: 6px;
+    vertical-align: middle;
+    background: var(--cream-soft);
+  }
+  .cal-legend .swatch.taken { background: var(--cream-deep); }
+  .cal-legend .swatch.sel { background: var(--ink); }
+  .cal-avis {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    background: var(--cream-soft);
+    border-left: 2px solid var(--clay);
+    font-family: var(--serif);
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* Form column tweaks */
+  .res-form-wrap .step-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .res-form-wrap h3 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(24px, 2.8vw, 32px);
+    line-height: 1.1;
+    margin: 0 0 18px;
+    letter-spacing: -0.01em;
+  }
+
+  .booking-widget {
+    padding: 48px var(--gutter) 64px;
+    border-bottom: 1px solid var(--line);
+    background: var(--cream-soft);
+  }
+  .booking-widget-inner {
+    max-width: 900px;
+  }
+  .cr-iframecont {
+    width: 100%;
+    min-height: 500px;
+  }
+
+  /* Faq */
+  .faqs {
+    padding: 96px var(--gutter);
+    background: var(--cream-soft);
+    border-top: 1px solid var(--line-soft);
+  }
+  .faqs h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.1;
+    margin: 0 0 40px;
+    letter-spacing: -0.015em;
+    max-width: 22ch;
+  }
+  .faqs .list { display: grid; gap: 0; max-width: 880px; }
+  .faqs details {
+    border-top: 1px solid var(--line);
+    padding: 22px 0;
+  }
+  .faqs details[open] { padding-bottom: 28px; }
+  .faqs details:last-child { border-bottom: 1px solid var(--line); }
+  .faqs summary {
+    list-style: none;
+    cursor: pointer;
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .faqs summary::-webkit-details-marker { display: none; }
+  .faqs summary::after {
+    content: "+";
+    font-family: var(--mono);
+    font-size: 18px;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .faqs details[open] summary::after { content: "—"; }
+  .faqs details p {
+    margin: 14px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 70ch;
+    text-wrap: pretty;
+  }
+</style>
+  <!-- Facebook Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '865513676597447');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=865513676597447&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Facebook Pixel Code -->
+<script type="application/ld+json" data-faq>
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ca",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Es pot fumar dins de casa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, dins no. A la terrassa sí."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hi ha piscina?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No a la casa, però la piscina municipal és a 6 o 7 minuts en cotxe. És una casa de poble al centre d'Ordis, no una masia aïllada. La platja és a 25 minuts, i Banyoles a 20 si voleu aigua dolça."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tenim un nadó. Hi ha bressol?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, tenim un bressol de viatge i una trona, gratuïts. Demaneu-ho quan reserveu i us ho preparem. Si veniu amb biberons, hi ha esterilitzador."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Acceptem animals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En general no, però consulteu-nos abans de reservar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Es pot fer una festa o un esdeveniment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aniversaris, sopars d'amics, retrobaments de família: cap problema. No es pot posar música alta a la nit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quins són els horaris d'entrada i sortida?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Entrada a partir de les 16 h. Sortida abans de les 11 h. Si arribeu abans o marxeu més tard, normalment ho podem encabir — depèn de qui hi hagi els dies anteriors o posteriors. Pregunteu-ho."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hi ha lloc per aparcar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Hi ha lloc lliure al carrer mateix i a l'aparcament de l'església, a dos minuts a peu. No fa falta reservar plaça ni pagar res."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I si volem venir per feina (anar a una conferència a Girona, per exemple)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cap problema. Tenim Wi-Fi de fibra a totes les plantes i taules adequades per treballar. Si veniu sols entre setmana fora de temporada, podem fer-vos un preu reduït — escriviu-nos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quantes persones hi caben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fins a onze. Són quatre habitacions —tres de dobles i una de cinc llits— repartides en tres plantes, amb dos banys. Si sou menys, la casa es lloga igualment sencera: no la compartireu amb ningú."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A quina distància queden la platja, Figueres i Girona?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La platja és a uns 25 minuts en cotxe, Figueres a 12 km (un quart d'hora) i Girona a menys d'una hora. L'aeroport de Girona queda a 40 minuts i l'AP-7 a cinc, per la sortida 4."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "És una casa adequada per venir amb nens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, i de fet hi venen moltes famílies. Hi ha bressol i trona gratuïts, terrassa i jardí, sala de jocs amb ping-pong i un poble tranquil, sense trànsit. Teniu en compte que hi ha tres plantes i escales: amb criatures que acaben de començar a caminar, cal estar-hi a sobre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hi caben més d’onze persones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A la casa, fins a onze. Si llogueu també Can Joan Loft, que és a la planta baixa de la mateixa casa i té capacitat per a quatre, arribeu a quinze."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hi ha estada mínima?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, dues nits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "El Loft té escales?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. El Loft és a la planta baixa, al costat de la porta principal, i s’hi entra sense cap escala. La casa gran, en canvi, té tres plantes."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="topbar">
+  <div class="lang"><a href="/reserva" hreflang="ca" class="active">CA</a><a href="/es/reserva" hreflang="es">ES</a><a href="/en/reserva" hreflang="en">EN</a><a href="/fr/reserva" hreflang="fr">FR</a></div>
+</div>
+
+<header class="header">
+  <div class="left">
+    <button class="menu-toggle" data-i18n="nav.menu">Menú</button>
+    <nav class="nav"><a href="index.html" data-i18n="nav.inici">Inici</a><a href="la-casa.html" data-i18n="nav.casa">La Casa</a><a href="lentorn.html" data-i18n="nav.entorn">L'entorn</a><a href="guide.html" data-i18n="nav.guia">Guia</a></nav>
+  </div>
+  <a href="index.html"><img src="img/logo.png" alt="Can Joan Empordà" class="logo"></a>
+  <div class="right">
+    <nav class="nav"><a href="ubicacio.html" data-i18n="nav.ubicacio">Ubicació</a><a href="contacte.html" data-i18n="nav.contacte">Contacte</a></nav>
+    <a href="reserva.html" class="book-link is-current" data-i18n="book">Reservar</a>
+  </div>
+</header>
+
+<div class="drawer">
+  <div class="drawer-top"><span class="label">Can Joan Empordà</span><button class="drawer-close menu-toggle" data-i18n="nav.close">Tancar</button></div>
+  <nav><a href="index.html" data-i18n="nav.inici">Inici</a><a href="la-casa.html" data-i18n="nav.casa">La Casa</a><a href="lentorn.html" data-i18n="nav.entorn">L'entorn</a><a href="guide.html" data-i18n="nav.guia">Guia</a><a href="ubicacio.html" data-i18n="nav.ubicacio">Ubicació</a><a href="reserva.html" data-i18n="nav.reserva">Reserva</a><a href="contacte.html" data-i18n="nav.contacte">Contacte</a></nav>
+</div>
+
+<main>
+
+<section class="page-hero">
+  <div>
+    <span class="eyebrow" data-i18n="rp.eyebrow">Reserva · disponibilitat i preus</span>
+    <h1 data-i18n="rp.h1">Quan voleu<br>venir?</h1>
+  </div>
+  <p class="lede" data-i18n="rp.lede">Consulteu disponibilitat, preus i condicions. Podeu reservar directament o a través de les principals plataformes.</p>
+</section>
+
+<section class="res-grid">
+
+  <!-- LEFT: prices + availability calendar -->
+  <div>
+    <span class="eyebrow" style="display:block; margin-bottom:14px;" data-i18n="rp.tarifes">Tarifes</span>
+    <h2 data-i18n="rp.h2">El que costa, segons quan veniu.</h2>
+    <div class="seasons">
+      <div class="season">
+        <div class="dot low"></div>
+        <div class="what"><span data-i18n="rp.baixa">Temporada baixa</span><em data-i18n="rp.baixa.em">Octubre, novembre, desembre, gener, febrer i març.</em></div>
+        <div class="price">330 €<span data-i18n="rp.nit">/ nit</span></div>
+      </div>
+      <div class="season">
+        <div class="dot mid"></div>
+        <div class="what"><span data-i18n="rp.mitjana">Temporada mitjana</span><em data-i18n="rp.mitjana.em">Abril, maig, juny i setembre.</em></div>
+        <div class="price">340 €<span data-i18n="rp.nit">/ nit</span></div>
+      </div>
+      <div class="season">
+        <div class="dot high"></div>
+        <div class="what"><span data-i18n="rp.alta">Temporada alta</span><em data-i18n="rp.alta.em">Juliol.</em></div>
+        <div class="price">360 €<span data-i18n="rp.nit">/ nit</span></div>
+      </div>
+      <div class="season">
+        <div class="dot top"></div>
+        <div class="what"><span data-i18n="rp.agost">Agost</span><em data-i18n="rp.agost.em">Mínim 5 nits.</em></div>
+        <div class="price">390 €<span data-i18n="rp.nit">/ nit</span></div>
+      </div>
+    </div>
+
+    <h3 class="seasons-sub" data-i18n="rp.especials">Dates especials</h3>
+    <div class="seasons">
+      <div class="season">
+        <div class="dot special"></div>
+        <div class="what"><span data-i18n="rp.purissima">Pont de la Puríssima</span><em data-i18n="rp.purissima.em">Del 6 al 8 de desembre.</em></div>
+        <div class="price">350 €<span data-i18n="rp.nit">/ nit</span></div>
+      </div>
+      <div class="season">
+        <div class="dot special"></div>
+        <div class="what"><span data-i18n="rp.stjoan">Sant Joan</span><em data-i18n="rp.stjoan.em">Nit del 23 al 24 de juny.</em></div>
+        <div class="price">360 €<span data-i18n="rp.nit">/ nit</span></div>
+      </div>
+      <div class="season">
+        <div class="dot special"></div>
+        <div class="what"><span data-i18n="rp.nadal">Nadal</span><em data-i18n="rp.nadal.em">Mínim 3 nits.</em></div>
+        <div class="price">390 €<span data-i18n="rp.nit">/ nit</span></div>
+      </div>
+      <div class="season">
+        <div class="dot special"></div>
+        <div class="what"><span data-i18n="rp.capdany">Cap d'Any</span><em data-i18n="rp.capdany.em">Mínim 3 nits.</em></div>
+        <div class="price">390 €<span data-i18n="rp.nit">/ nit</span></div>
+      </div>
+    </div>
+
+    <div class="conditions">
+      <div><b>Mínim d'estada</b> · 2 nits en general · 5 nits a l'agost · 3 nits a Nadal i festius</div>
+      <div><b>Reserva</b> · 30% en fer la reserva · resta a l'arribada</div>
+      <div><b>Cancel·lació</b> · gratuïta fins a 14 dies abans · després, 50% retornat</div>
+    </div>
+
+    <!-- Propietaris -->
+    <div class="res-aside">
+      <div class="who">
+        <div class="av">CI</div>
+        <div>
+          <b>Carme i Isaac</b>
+          <span data-i18n="rp.prop">Propietaris</span>
+        </div>
+      </div>
+      <p data-i18n="rp.prop.p" style="margin:0 0 14px;">Som nosaltres qui us respondrem. Escriviu-nos directament i us ajudem amb el que calgui.</p>
+      <div class="prop-contact">
+        <a href="mailto:isaac@canjoanemporda.com">isaac@canjoanemporda.com</a>
+        <a href="tel:+34633978676">+34 633 978 676</a>
+      </div>
+    </div>
+
+    <!-- Calendar with simulated availability -->
+    <div class="cal">
+      <h4>
+        <span id="cal-title">Maig 2026</span>
+        <span class="nav-btns">
+          <button id="cal-prev" aria-label="Mes anterior">‹</button>
+          <button id="cal-next" aria-label="Mes següent">›</button>
+        </span>
+      </h4>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-legend">
+        <span><span class="swatch"></span><span data-i18n="cal.free">Lliure</span></span>
+        <span><span class="swatch taken"></span><span data-i18n="cal.booked">Reservat</span></span>
+        <span><span class="swatch sel"></span><span data-i18n="cal.yours">La vostra estada</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: form -->
+  <div class="res-form-wrap">
+    <span class="step-label" data-i18n="rp.step.label">Pregunteu-nos disponibilitat</span>
+    <h3 data-i18n="rp.form.h">Un formulari, com qualsevol altre.</h3>
+
+    <form class="form" novalidate>
+      <div class="row">
+        <div class="field">
+          <label data-i18n="form.checkin">Entrada</label>
+          <input type="date" name="checkin" required />
+        </div>
+        <div class="field">
+          <label data-i18n="form.checkout">Sortida</label>
+          <input type="date" name="checkout" required />
+        </div>
+      </div>
+      <div class="row three">
+        <div class="field">
+          <label data-i18n="form.adults">Adults</label>
+          <input type="number" name="guests" min="1" max="11" value="4" />
+        </div>
+        <div class="field">
+          <label data-i18n="form.kids">Nens</label>
+          <input type="number" name="kids" min="0" max="6" value="0" />
+        </div>
+        <div class="field">
+          <label data-i18n="form.babies">Bebès</label>
+          <input type="number" name="babies" min="0" max="3" value="0" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field full">
+          <label data-i18n="form.nom">Nom</label>
+          <input type="text" name="name" placeholder="El vostre nom complet" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label data-i18n="form.correu">Correu</label>
+          <input type="email" name="email" placeholder="hola@..." />
+        </div>
+        <div class="field">
+          <label data-i18n="form.tel">Telèfon</label>
+          <input type="tel" name="phone" placeholder="+34 ..." />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field full">
+          <label data-i18n="form.donn">D'on veniu? (Opcional)</label>
+          <input type="text" name="from" placeholder="Barcelona, Toulouse, Mallorca..." />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field full">
+          <label data-i18n="form.msg">Voleu dir-nos res més?</label>
+          <textarea name="msg" rows="4"></textarea>
+        </div>
+      </div>
+
+      <div class="calc">
+        <span class="nights">Indica les dates</span>
+        <span class="total">—</span>
+      </div>
+
+      <button class="submit" type="submit" data-i18n="form.submit">Envia la consulta</button>
+
+      <div class="ok" data-i18n="form.ok">Gràcies. Us escrivim avui mateix.</div>
+    </form>
+  </div>
+
+</section>
+
+<section class="booking-widget">
+  <div class="booking-widget-inner">
+    <span class="eyebrow" style="display:block;margin-bottom:12px;" data-i18n="rp.online.eyebrow">Reserva en línia</span>
+    <h2 style="font-family:var(--serif);font-weight:300;font-size:clamp(24px,3vw,36px);margin:0 0 24px;letter-spacing:-0.015em;" data-i18n="rp.online.h">Comprova disponibilitat i reserva ara.</h2>
+    <script src="https://www.casasrurales.net/ebooking/js/resize.js"></script>
+    <div class="cr-iframecont" style="min-height:500px;"><iframe id="cri-can-joan" class="cr-iframev1" src="https://www.casasrurales.net/ebooking/mod_2.php?id=75737&k=650065d172a768b1863954ce4efdb45c" frameborder="0" scrolling="no" width="100%" height="100%"></iframe></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faqs">
+  <h2 data-i18n="faq.h">Les coses que sempre ens pregunten</h2>
+  <div class="list">
+
+    <details>
+      <summary data-i18n="faq.1.q">Es pot fumar dins de casa?</summary>
+      <p data-i18n="faq.1.a">No, dins no. A la terrassa sí.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.2.q">Hi ha piscina?</summary>
+      <p data-i18n="faq.2.a">No a la casa, però la piscina municipal és a 6 o 7 minuts en cotxe. És una casa de poble al centre d'Ordis, no una masia aïllada. La platja és a 25 minuts, i Banyoles a 20 si voleu aigua dolça.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.3.q">Tenim un nadó. Hi ha bressol?</summary>
+      <p data-i18n="faq.3.a">Sí, tenim un bressol de viatge i una trona, gratuïts. Demaneu-ho quan reserveu i us ho preparem. Si veniu amb biberons, hi ha esterilitzador.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.4.q">Acceptem animals?</summary>
+      <p data-i18n="faq.4.a">En general no, però consulteu-nos abans de reservar.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.5.q">Es pot fer una festa o un esdeveniment?</summary>
+      <p data-i18n="faq.5.a">Aniversaris, sopars d'amics, retrobaments de família: cap problema. No es pot posar música alta a la nit.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.6.q">Quins són els horaris d'entrada i sortida?</summary>
+      <p data-i18n="faq.6.a">Entrada a partir de les 16 h. Sortida abans de les 11 h. Si arribeu abans o marxeu més tard, normalment ho podem encabir — depèn de qui hi hagi els dies anteriors o posteriors. Pregunteu-ho.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.7.q">Hi ha lloc per aparcar?</summary>
+      <p data-i18n="faq.7.a">Sí. Hi ha lloc lliure al carrer mateix i a l'aparcament de l'església, a dos minuts a peu. No fa falta reservar plaça ni pagar res.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.8.q">I si volem venir per feina (anar a una conferència a Girona, per exemple)?</summary>
+      <p data-i18n="faq.8.a">Cap problema. Tenim Wi-Fi de fibra a totes les plantes i taules adequades per treballar. Si veniu sols entre setmana fora de temporada, podem fer-vos un preu reduït — escriviu-nos.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.9.q">Quantes persones hi caben?</summary>
+      <p data-i18n="faq.9.a">Fins a onze. Són quatre habitacions —tres de dobles i una de cinc llits— repartides en tres plantes, amb dos banys. Si sou menys, la casa es lloga igualment sencera: no la compartireu amb ningú.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.10.q">A quina distància queden la platja, Figueres i Girona?</summary>
+      <p data-i18n="faq.10.a">La platja és a uns 25 minuts en cotxe, Figueres a 12 km (un quart d'hora) i Girona a menys d'una hora. L'aeroport de Girona queda a 40 minuts i l'AP-7 a cinc, per la sortida 4.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.11.q">És una casa adequada per venir amb nens?</summary>
+      <p data-i18n="faq.11.a">Sí, i de fet hi venen moltes famílies. Hi ha bressol i trona gratuïts, terrassa i jardí, sala de jocs amb ping-pong i un poble tranquil, sense trànsit. Teniu en compte que hi ha tres plantes i escales: amb criatures que acaben de començar a caminar, cal estar-hi a sobre.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.12.q">Hi caben més d’onze persones?</summary>
+      <p data-i18n="faq.12.a">A la casa, fins a onze. Si llogueu també Can Joan Loft, que és a la planta baixa de la mateixa casa i té capacitat per a quatre, arribeu a quinze.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.13.q">Hi ha estada mínima?</summary>
+      <p data-i18n="faq.13.a">Sí, dues nits.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.14.q">El Loft té escales?</summary>
+      <p data-i18n="faq.14.a">No. El Loft és a la planta baixa, al costat de la porta principal, i s’hi entra sense cap escala. La casa gran, en canvi, té tres plantes.</p>
+    </details>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="brand">
+      <img src="img/logo.png" alt="Can Joan Empordà" style="width:180px;height:auto;filter:brightness(0) invert(1);display:block;margin-bottom:16px;">
+      <span class="name">Can Joan Empordà</span>
+      <p data-i18n="footer.tag">Una casa de poble al cor de l'Alt Empordà. Onze places.</p>
+    </div>
+    <div><h4 data-i18n="footer.visita">Visita</h4><ul><li><a href="la-casa.html" data-i18n="nav.casa">La Casa</a></li><li><a href="lentorn.html" data-i18n="nav.entorn">L'Entorn</a></li><li><a href="guide.html" data-i18n="nav.guia">Guia</a></li><li><a href="ubicacio.html" data-i18n="nav.ubicacio">Ubicació</a></li></ul></div>
+    <div><h4 data-i18n="footer.estada">Estada</h4><ul><li><a href="reserva.html" data-i18n="footer.tarifes">Tarifes</a></li><li><a href="reserva.html" data-i18n="footer.reservar">Reservar</a></li><li><a href="https://www.instagram.com/canjoanemporda" target="_blank" rel="noreferrer">Instagram</a></li></ul></div>
+    <div><h4 data-i18n="footer.contacte.h">Contacte</h4><ul><li>Carrer de la Mar, 5</li><li>17772 Ordis, Girona</li><li><a href="mailto:info@canjoanemporda.com">info@canjoanemporda.com</a></li></ul></div>
+  </div>
+  <div class="bottom"><span>© 2026 Can Joan Empordà · HUTG-074058</span>
+    <span class="credit-line"><span data-i18n="footer.credit">Dissenyat per</span> <a class="credit" href="https://triola.me" target="_blank" rel="noopener">Isaac Triola.</a></span></div>
+</footer>
+
+<a href="reserva.html" class="float-book" data-i18n="book">Reservar</a>
+<a href="https://wa.me/34633978676" class="float-wa" target="_blank" rel="noopener" aria-label="WhatsApp +34 633 978 676"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.6-5.95C.16 5.33 5.5 0 12.06 0a11.8 11.8 0 018.4 3.49 11.76 11.76 0 013.48 8.4c0 6.55-5.34 11.89-11.89 11.89a11.9 11.9 0 01-5.69-1.45L.06 24zm6.6-3.81c1.68 1 3.28 1.59 5.4 1.59 5.45 0 9.89-4.43 9.89-9.88a9.86 9.86 0 00-9.88-9.89C6.61 2.01 2.17 6.44 2.17 11.9c0 2.23.65 3.9 1.75 5.64l-1 3.65 3.74-.99zm11.39-5.23c-.07-.12-.27-.2-.56-.35-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.29-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41z"/></svg></a>
+<script src="script.js"></script>
+<script>
+/* ===== Calendari de disponibilitat =====
+   Les dates ocupades venen de /api/disponibilitat, una funció de Netlify
+   que fusiona els iCal de Booking i Airbnb al servidor. Els enllaços, que
+   porten testimoni secret, ja no són aquí: viuen en variables d'entorn. */
+
+const CAL_TXT = {
+  ca: "No hem pogut comprovar la disponibilitat en directe. Escriviu-nos i us la confirmem el mateix dia.",
+  es: "No hemos podido comprobar la disponibilidad en directo. Escribidnos y os la confirmamos el mismo día.",
+  en: "We could not check live availability. Write to us and we will confirm the same day.",
+  fr: "Nous n'avons pas pu vérifier les disponibilités en direct. Écrivez-nous, nous confirmons le jour même."
+};
+
+(function(){
+  const grid  = document.getElementById('cal-grid');
+  const title = document.getElementById('cal-title');
+  if (!grid || !title) return;
+
+  const months = ['Gener','Febrer','Març','Abril','Maig','Juny','Juliol','Agost','Setembre','Octubre','Novembre','Desembre'];
+  const days   = ['Dl','Dt','Dc','Dj','Dv','Ds','Dg'];
+
+  const today = new Date();
+  let view = new Date(today.getFullYear(), today.getMonth(), 1);
+  let selStart = null, selEnd = null;
+  let bookedDates = new Set();
+
+  function dateStr(d) {
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+
+  function parseICal(text) {
+    const result = new Set();
+    const events = text.split('BEGIN:VEVENT');
+    events.slice(1).forEach(ev => {
+      const ds = ev.match(/DTSTART(?:;[^:\r\n]*)?:(\d{8})/);
+      const de = ev.match(/DTEND(?:;[^:\r\n]*)?:(\d{8})/);
+      if (!ds || !de) return;
+      const toDate = s => new Date(+s.slice(0,4), +s.slice(4,6)-1, +s.slice(6,8));
+      let d = toDate(ds[1]);
+      const end = toDate(de[1]);
+      while (d < end) {
+        result.add(dateStr(d));
+        d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+      }
+    });
+    return result;
+  }
+
+  function sameDay(a,b) { return a && b && a.getTime() === b.getTime(); }
+  function isPast(d) {
+    return d < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  }
+  function isBooked(d) {
+    return bookedDates.has(dateStr(d));
+  }
+
+  function render() {
+    title.textContent = months[view.getMonth()] + ' ' + view.getFullYear();
+    grid.innerHTML = '';
+    days.forEach(l => {
+      const el = document.createElement('div');
+      el.className = 'day-label';
+      el.textContent = l;
+      grid.appendChild(el);
+    });
+    let firstDow = new Date(view).getDay();
+    let offset = firstDow === 0 ? 6 : firstDow - 1;
+    for (let i = 0; i < offset; i++) {
+      const e = document.createElement('div'); e.className = 'day empty'; grid.appendChild(e);
+    }
+    const dim = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
+    for (let d = 1; d <= dim; d++) {
+      const date = new Date(view.getFullYear(), view.getMonth(), d);
+      const el = document.createElement('div');
+      el.className = 'day';
+      el.textContent = d;
+      if (isPast(date)) el.classList.add('past');
+      else if (isBooked(date)) el.classList.add('taken');
+      if (selStart && sameDay(date, selStart)) el.classList.add('selected');
+      else if (selEnd && sameDay(date, selEnd)) el.classList.add('selected');
+      else if (selStart && selEnd && date > selStart && date < selEnd) el.classList.add('between');
+      el.addEventListener('click', () => {
+        if (el.classList.contains('past') || el.classList.contains('taken') || el.classList.contains('empty')) return;
+        if (!selStart || (selStart && selEnd)) {
+          selStart = date; selEnd = null;
+        } else if (date <= selStart) {
+          selStart = date; selEnd = null;
+        } else {
+          selEnd = date;
+          const ci = document.querySelector('input[name=checkin]');
+          const co = document.querySelector('input[name=checkout]');
+          if (ci && co) {
+            ci.value = dateStr(selStart);
+            co.value = dateStr(selEnd);
+            ci.dispatchEvent(new Event('change'));
+          }
+        }
+        render();
+      });
+      grid.appendChild(el);
+    }
+  }
+
+  document.getElementById('cal-prev').addEventListener('click', () => {
+    view = new Date(view.getFullYear(), view.getMonth()-1, 1); render();
+  });
+  document.getElementById('cal-next').addEventListener('click', () => {
+    view = new Date(view.getFullYear(), view.getMonth()+1, 1); render();
+  });
+
+  // Load iCal from proxy then render
+  render();
+  function avisa(text) {
+    let n = document.getElementById('cal-avis');
+    if (!n) {
+      n = document.createElement('p');
+      n.id = 'cal-avis';
+      n.className = 'cal-avis';
+      grid.parentNode.insertBefore(n, grid.nextSibling);
+    }
+    n.textContent = text;
+  }
+
+  fetch('/api/disponibilitat')
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => {
+      bookedDates = new Set(d.ocupats || []);
+      render();
+      /* Si cap canal respon amb dades, val més dir-ho que ensenyar un
+         calendari tot lliure que pot no ser-ho. */
+      if (d.avis) avisa(CAL_TXT[document.documentElement.lang] || CAL_TXT.ca);
+    })
+    .catch(() => avisa(CAL_TXT[document.documentElement.lang] || CAL_TXT.ca));
+})();
+</script>
+</body>
+</html>
